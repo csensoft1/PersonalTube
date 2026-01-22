@@ -11,6 +11,7 @@ struct Profile: Identifiable, Equatable {
     let id: String
     var name: String
     var isKid: Bool
+    var minVideoLength: Int
 }
 
 struct ChannelItem: Identifiable, Equatable {

@@ -32,11 +32,14 @@ final class ProfileFeedVM: ObservableObject {
             try AppDB.shared.open()
 
             let sources = try AppDB.shared.loadProfileSources(profileId: profileId)
+            let profiles = try AppDB.shared.fetchProfiles()
+            let minLen = profiles.first(where: { $0.id == profileId })?.minVideoLength ?? 0
 
             let built = try await FeedService.shared.buildRecentFeed(
                 channelIds: sources.channelIds,
                 includeLikes: sources.includeLikes,
-                playlistIds: sources.playlistIds
+                playlistIds: sources.playlistIds,
+                minVideoLengthSeconds: minLen
             )
 
             self.feed = built

@@ -277,7 +277,7 @@ extension YouTubeAPI {
         return seconds
     }
 
-    func hydrateVideos(ids: [String], excludeShorts: Bool = true) async throws -> [FeedVideo] {
+    func hydrateVideos(ids: [String], excludeShorts: Bool = true, minVideoLengthSeconds: Int = 0) async throws -> [FeedVideo] {
         guard !ids.isEmpty else { return [] }
 
         let iso = ISO8601DateFormatter()
@@ -306,11 +306,12 @@ extension YouTubeAPI {
                     let res: VideosHydrateResponse = try await self.fetch(comps.url!, as: VideosHydrateResponse.self)
 
                     return res.items.compactMap { item in
-                        // ✅ filter shorts by duration
+                        // ✅ filter by length (shorts and user minimum)
+                        let secs = self.isoDurationSeconds(item.contentDetails.duration)
                         if excludeShorts {
-                            let secs = self.isoDurationSeconds(item.contentDetails.duration)
                             if secs <= 60 { return nil }  // treat <= 60s as Shorts
                         }
+                        if secs < minVideoLengthSeconds { return nil }
 
                         guard let published = parseDate(item.snippet.publishedAt) else { return nil }
                         let thumb = item.snippet.thumbnails?.high?.url ?? item.snippet.thumbnails?.medium?.url
@@ -332,3 +333,4 @@ extension YouTubeAPI {
         }
     }
 }
+

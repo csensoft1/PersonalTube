@@ -44,6 +44,7 @@ final class AppDB {
           id TEXT PRIMARY KEY,
           name TEXT NOT NULL,
           isKid INTEGER NOT NULL DEFAULT 0,
+          minVideoLength INTEGER NOT NULL DEFAULT 0,
           createdAt TEXT NOT NULL
         );
 
@@ -98,7 +99,7 @@ final class AppDB {
     }
 
     func fetchProfiles() throws -> [Profile] {
-        let sql = "SELECT id, name, isKid FROM Profiles ORDER BY name COLLATE NOCASE;"
+        let sql = "SELECT id, name, isKid, minVideoLength FROM Profiles ORDER BY name COLLATE NOCASE;"
         var stmt: OpaquePointer?
         defer { sqlite3_finalize(stmt) }
 
@@ -111,7 +112,8 @@ final class AppDB {
             let id = String(cString: sqlite3_column_text(stmt, 0))
             let name = String(cString: sqlite3_column_text(stmt, 1))
             let isKid = sqlite3_column_int(stmt, 2) == 1
-            out.append(Profile(id: id, name: name, isKid: isKid))
+            let minLen = Int(sqlite3_column_int(stmt, 3))
+            out.append(Profile(id: id, name: name, isKid: isKid, minVideoLength: minLen))
         }
         return out
     }
@@ -119,6 +121,7 @@ final class AppDB {
     func createProfile(
         name: String,
         isKid: Bool,
+        minVideoLength: Int,
         channelIds: [String],
         videoIds: [String],
         playlistIds: [String]
@@ -130,12 +133,13 @@ final class AppDB {
         do {
             // Profiles
             try run(
-                "INSERT INTO Profiles (id, name, isKid, createdAt) VALUES (?, ?, ?, ?);",
+                "INSERT INTO Profiles (id, name, isKid, minVideoLength, createdAt) VALUES (?, ?, ?, ?, ?);",
                 binds: { stmt in
                     bindText(stmt, 1, profileId)
                     bindText(stmt, 2, name)
                     sqlite3_bind_int(stmt, 3, isKid ? 1 : 0)
-                    bindText(stmt, 4, now)
+                    sqlite3_bind_int(stmt, 4, Int32(minVideoLength))
+                    bindText(stmt, 5, now)
                 }
             )
 
@@ -308,14 +312,15 @@ extension AppDB {
     }
 }
 extension AppDB {
-    func updateProfile(profileId: String, name: String, isKid: Bool) throws {
+    func updateProfile(profileId: String, name: String, isKid: Bool, minVideoLength: Int) throws {
         try open()
         try run(
-            "UPDATE Profiles SET name = ?, isKid = ? WHERE id = ?;",
+            "UPDATE Profiles SET name = ?, isKid = ?, minVideoLength = ? WHERE id = ?;",
             binds: { stmt in
                 bindText(stmt, 1, name)
                 sqlite3_bind_int(stmt, 2, isKid ? 1 : 0)
-                bindText(stmt, 3, profileId)
+                sqlite3_bind_int(stmt, 3, Int32(minVideoLength))
+                bindText(stmt, 4, profileId)
             }
         )
     }
@@ -402,3 +407,4 @@ extension AppDB {
         }
     }
 }
+

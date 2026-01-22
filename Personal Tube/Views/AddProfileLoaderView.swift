@@ -15,6 +15,7 @@ struct AddProfileLoaderView: View {
     // Editor-like state (mirrors EditProfileView)
     @State private var name: String = ""
     @State private var isKid: Bool = false
+    @State private var minVideoLength: Int = 0
 
     @State private var selectedChannelIds: Set<String> = []
     @State private var selectedPlaylistIds: Set<String> = []
@@ -54,6 +55,8 @@ struct AddProfileLoaderView: View {
                                 .textInputAutocapitalization(.words)
                                 .autocorrectionDisabled()
                             Toggle("Kid profile", isOn: $isKid)
+                            Stepper("Minimum video length: \(minVideoLength) sec", value: $minVideoLength, in: 0...3600, step: 10)
+                                .accessibilityLabel("Minimum video length in seconds")
                             if let errorMessage {
                                 Text(errorMessage)
                                     .font(.footnote)
@@ -217,6 +220,7 @@ struct AddProfileLoaderView: View {
             try AppDB.shared.createProfile(
                 name: trimmed,
                 isKid: isKid,
+                minVideoLength: minVideoLength,
                 channelIds: chosenChannelIds,
                 videoIds: chosenVideoIds,
                 playlistIds: chosenPlaylistIds

@@ -11,6 +11,7 @@ struct EditProfileView: View {
     // Editor state
     @State private var name: String
     @State private var isKid: Bool = false
+    @State private var minVideoLength: Int = 0
 
     // Source selections
     @State private var selectedChannelIds: Set<String> = []
@@ -63,6 +64,7 @@ struct EditProfileView: View {
                                 .autocorrectionDisabled()
 
                             Toggle("Kid profile", isOn: $isKid)
+                            Stepper("Minimum video length: \(minVideoLength) sec", value: $minVideoLength, in: 0...3600, step: 10)
                         }
 
                         Section {
@@ -233,6 +235,7 @@ struct EditProfileView: View {
             if let me = profiles.first(where: { $0.id == profileId }) {
                 self.isKid = me.isKid
                 self.name = me.name // Use the persisted name instead of initialName
+                self.minVideoLength = me.minVideoLength
             }
             isLoaded = true
         } catch {
@@ -257,7 +260,7 @@ struct EditProfileView: View {
 
     private func persistUpdate() async throws {
         try AppDB.shared.open()
-        try AppDB.shared.updateProfile(profileId: profileId, name: name, isKid: isKid)
+        try AppDB.shared.updateProfile(profileId: profileId, name: name, isKid: isKid, minVideoLength: minVideoLength)
         let videoIds = includeLikes ? libVM.liked.map(\.id) : []
         try AppDB.shared.replaceProfileSources(
             profileId: profileId,

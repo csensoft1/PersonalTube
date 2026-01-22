@@ -20,7 +20,8 @@ final class FeedService {
     func buildRecentFeed(
         channelIds: [String],
         includeLikes: Bool,
-        playlistIds: [String]
+        playlistIds: [String],
+        minVideoLengthSeconds: Int
     ) async throws -> [FeedVideo] {
 
         async let channelIdsTask: [String] = fetchIdsFromChannels(channelIds)
@@ -36,7 +37,7 @@ final class FeedService {
         unique.formUnion(fromPlaylists)
 
         // Hydrate + sort by upload time desc
-        var hydrated = try await YouTubeAPI.shared.hydrateVideos(ids: Array(unique))
+        var hydrated = try await YouTubeAPI.shared.hydrateVideos(ids: Array(unique), excludeShorts: true, minVideoLengthSeconds: minVideoLengthSeconds)
         hydrated.sort { $0.publishedAt > $1.publishedAt }
         return hydrated
     }
