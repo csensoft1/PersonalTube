@@ -1,0 +1,18 @@
+# Personal Xcode settings and macOS metadata
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# Local build products
+DerivedData/
+.build/
+*.xcarchive/
+*.xcresult/
+
+# Release packages and screenshots. Keep release notes in Git.
+/Release/*.ipa
+/Release/*.zip
+/Release/Screenshots/
+/Release/ChannelNest iPhone Dark/
+/Release/Submission */
+/Release/iPhone Upload/
