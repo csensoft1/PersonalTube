@@ -13,27 +13,90 @@ struct ProfileSources {
     let includeLikes: Bool
 }
 
-final class AppDB {
-    static let shared = AppDB()
+actor AppDB {
+    @MainActor private(set) static var shared = AppDB()
+
+    @MainActor static func selectAccount(_ account: String) async {
+        let defaults = UserDefaults.standard
+        if defaults.string(forKey: "legacyOwner") == nil {
+            defaults.set(account, forKey: "legacyOwner")
+        }
+        let file = defaults.string(forKey: "legacyOwner") == account ? "app.sqlite" : "profiles-\(account).sqlite"
+        let old = shared
+        shared = AppDB(path: URL.documentsDirectory.appendingPathComponent(file).path)
+        await old.retire()
+    }
+
+    // Close the active connection before deleting its database and sidecars.
+    func eraseAccount() throws -> [String] {
+        try open()
+        let ids = try fetchProfiles().map(\.id)
+        try exec("PRAGMA secure_delete = ON;")
+        try exec("DELETE FROM Profiles;")
+        for id in ids { Self.clearPreferences(id) }
+        retire()
+        try Self.removeDatabase(at: URL(fileURLWithPath: path))
+        return ids
+    }
+
+    nonisolated static func clearPreferences(_ id: String) {
+        for prefix in ["viewing.", "lastFeed.", "syncFolder.", "syncBase."] {
+            UserDefaults.standard.removeObject(forKey: prefix + id)
+        }
+    }
+
+    private static func removeDatabase(at url: URL) throws {
+        for suffix in ["-shm", "-wal", "-journal", ""] {
+            let file = URL(fileURLWithPath: url.path + suffix)
+            if FileManager.default.fileExists(atPath: file.path) {
+                try FileManager.default.removeItem(at: file)
+            }
+        }
+    }
+
+    func eraseOtherAccounts() throws {
+        for url in try FileManager.default.contentsOfDirectory(at: .documentsDirectory, includingPropertiesForKeys: nil) {
+            if url.lastPathComponent == "app.sqlite" || url.lastPathComponent.wholeMatch(of: /profiles-[a-f0-9]{64}\.sqlite/) != nil {
+                try Self.removeDatabase(at: url)
+            }
+        }
+    }
+
+    private var retired = false
+
+    private func retire() {
+        retired = true
+        sqlite3_close(db)
+        db = nil
+    }
 
     private var db: OpaquePointer?
 
-    private init() {}
+    private let path: String
+
+    init(path: String = URL.documentsDirectory.appendingPathComponent("app.sqlite").path) {
+        self.path = path
+    }
 
     func open() throws {
+        if retired { throw CancellationError() }
         if db != nil { return }
 
-        let url = try FileManager.default
-            .urls(for: .documentDirectory, in: .userDomainMask)
-            .first!
-            .appendingPathComponent("app.sqlite")
-
-        if sqlite3_open(url.path, &db) != SQLITE_OK {
+        if sqlite3_open(path, &db) != SQLITE_OK {
+            sqlite3_close(db)
+            db = nil
             throw NSError(domain: "DB", code: 1, userInfo: [NSLocalizedDescriptionKey: "Unable to open DB"])
         }
 
-        try exec("PRAGMA foreign_keys = ON;")
-        try migrate()
+        do {
+            try exec("PRAGMA foreign_keys = ON;")
+            try migrate()
+            try purgeExpiredFeeds()
+        } catch {
+            sqlite3_close(db)
+            db = nil
+            throw error
+        }
     }
 
     private func migrate() throws {
@@ -118,6 +181,7 @@ final class AppDB {
         return out
     }
 
+    @discardableResult
     func createProfile(
         name: String,
         isKid: Bool,
@@ -125,7 +189,7 @@ final class AppDB {
         channelIds: [String],
         videoIds: [String],
         playlistIds: [String]
-    ) throws {
+    ) throws -> String {
         let profileId = UUID().uuidString
         let now = ISO8601DateFormatter().string(from: Date())
 
@@ -183,6 +247,7 @@ final class AppDB {
             }
 
             try exec("COMMIT;")
+            return profileId
         } catch {
             try? exec("ROLLBACK;")
             throw error
@@ -209,10 +274,22 @@ final class AppDB {
     }
 }
 
-private let SQLITE_TRANSIENT = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
+nonisolated private let SQLITE_TRANSIENT = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
 
 extension AppDB {
+    func clearFeedCache(profileID: String) throws {
+        try open()
+        try run("DELETE FROM ProfileFeedCache WHERE profileId = ?;") { bindText($0, 1, profileID) }
+        UserDefaults.standard.removeObject(forKey: "lastFeed." + profileID)
+    }
+
+    func purgeExpiredFeeds(now: Date = .now) throws {
+        let cutoff = ISO8601DateFormatter().string(from: now.addingTimeInterval(-29 * 86400))
+        try run("DELETE FROM ProfileFeedCache WHERE fetchedAt <= ?;") { bindText($0, 1, cutoff) }
+    }
+
     func loadFeedCache(profileId: String) throws -> [FeedVideo]? {
+        try purgeExpiredFeeds()
         let sql = "SELECT json FROM ProfileFeedCache WHERE profileId = ?;"
         var stmt: OpaquePointer?
         defer { sqlite3_finalize(stmt) }
@@ -325,12 +402,15 @@ extension AppDB {
         )
     }
 
-    func replaceProfileSources(profileId: String, channelIds: [String], videoIds: [String], playlistIds: [String]) throws {
+    func replaceProfileSources(profileId: String, channelIds: [String], videoIds: [String], playlistIds: [String], profile: Profile? = nil) throws {
         try open()
         let now = ISO8601DateFormatter().string(from: Date())
 
         try exec("BEGIN;")
         do {
+            if let profile {
+                try updateProfile(profileId: profileId, name: profile.name, isKid: profile.isKid, minVideoLength: profile.minVideoLength)
+            }
             // Clear existing
             try run("DELETE FROM ProfileSubscriptions WHERE profileId = ?;", binds: { stmt in bindText(stmt, 1, profileId) })
             try run("DELETE FROM ProfileLikedVideos WHERE profileId = ?;", binds: { stmt in bindText(stmt, 1, profileId) })
@@ -371,6 +451,7 @@ extension AppDB {
                 )
             }
 
+            try run("DELETE FROM ProfileFeedCache WHERE profileId = ?;") { bindText($0, 1, profileId) }
             try exec("COMMIT;")
         } catch {
             try? exec("ROLLBACK;")

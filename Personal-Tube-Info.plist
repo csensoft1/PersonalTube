@@ -17,5 +17,9 @@
 	</array>
 	<key>GIDClientID</key>
 	<string>891226246691-norl5s572gf544q9j8vpq4cmqur6809b.apps.googleusercontent.com</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_ptwatch._tcp</string>
+	</array>
 </dict>
 </plist>

@@ -6,17 +6,19 @@
 //
 
 import Foundation
-import Combine
+import Observation
 
 @MainActor
-final class ProfilesVM: ObservableObject {
-    @Published var profiles: [Profile] = []
-    @Published var loadError: String?
+@Observable
+final class ProfilesVM {
+    var profiles: [Profile] = []
+    var loadError: String?
 
-    func load() {
+    func load() async {
+        loadError = nil
         do {
-            try AppDB.shared.open()
-            profiles = try AppDB.shared.fetchProfiles()
+            try await AppDB.shared.open()
+            profiles = try await AppDB.shared.fetchProfiles()
         } catch {
             loadError = error.localizedDescription
         }

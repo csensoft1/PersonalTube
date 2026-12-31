@@ -223,15 +223,15 @@ struct EditProfileView: View {
     private func loadLibrary() async {
         loadError = nil
         do {
-            await libVM.loadAll()
-            try AppDB.shared.open()
-            let sources = try AppDB.shared.loadProfileSources(profileId: profileId)
+            try await libVM.loadAll()
+            try await AppDB.shared.open()
+            let sources = try await AppDB.shared.loadProfileSources(profileId: profileId)
             self.name = self.initialName
             self.selectedChannelIds = Set(sources.channelIds)
             self.selectedPlaylistIds = Set(sources.playlistIds)
             self.includeLikes = sources.includeLikes
             
-            let profiles = try AppDB.shared.fetchProfiles()
+            let profiles = try await AppDB.shared.fetchProfiles()
             if let me = profiles.first(where: { $0.id == profileId }) {
                 self.isKid = me.isKid
                 self.name = me.name // Use the persisted name instead of initialName
@@ -259,10 +259,10 @@ struct EditProfileView: View {
     }
 
     private func persistUpdate() async throws {
-        try AppDB.shared.open()
-        try AppDB.shared.updateProfile(profileId: profileId, name: name, isKid: isKid, minVideoLength: minVideoLength)
+        try await AppDB.shared.open()
+        try await AppDB.shared.updateProfile(profileId: profileId, name: name, isKid: isKid, minVideoLength: minVideoLength)
         let videoIds = includeLikes ? libVM.liked.map(\.id) : []
-        try AppDB.shared.replaceProfileSources(
+        try await AppDB.shared.replaceProfileSources(
             profileId: profileId,
             channelIds: Array(selectedChannelIds),
             videoIds: videoIds,

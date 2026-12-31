@@ -1,28 +1,23 @@
-//
-//  ProfileSession.swift
-//  Personal Tube
-//
-//  Created by Senthil Kumar Chandrasekaran on 1/16/26.
-//
-
 import Foundation
-import Combine
+import Observation
 
-@MainActor
-final class ProfileSession: ObservableObject {
-    @Published var selectedProfileId: String {
-        didSet { UserDefaults.standard.set(selectedProfileId, forKey: Keys.selectedProfileId) }
+@MainActor @Observable
+final class ProfileSession {
+    private let key: String
+    var selectedProfileId: String {
+        didSet { UserDefaults.standard.set(selectedProfileId, forKey: key) }
     }
 
-    private enum Keys {
-        static let selectedProfileId = "selectedProfileId"
+    init(account: String) {
+        let defaults = UserDefaults.standard
+        key = "selectedProfileId." + account
+        if defaults.string(forKey: "legacyOwner") == account,
+           let legacy = defaults.string(forKey: "selectedProfileId") {
+            defaults.set(legacy, forKey: key)
+            defaults.removeObject(forKey: "selectedProfileId")
+        }
+        selectedProfileId = defaults.string(forKey: key) ?? ""
     }
 
-    init() {
-        self.selectedProfileId = UserDefaults.standard.string(forKey: Keys.selectedProfileId) ?? ""
-    }
-
-    func clear() {
-        selectedProfileId = ""
-    }
+    func clear() { selectedProfileId = "" }
 }

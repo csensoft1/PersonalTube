@@ -11,3 +11,11 @@ enum AuthState: Equatable {
     case signedIn
     case error(String)
 }
+
+extension AuthState {
+    static let youtubeScope = "https://www.googleapis.com/auth/youtube.readonly"
+
+    static func authorized(scopes: [String]?) -> Bool {
+        scopes?.contains(youtubeScope) == true
+    }
+}

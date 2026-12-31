@@ -216,8 +216,8 @@ struct AddProfileLoaderView: View {
         isSaving = true
         errorMessage = nil
         do {
-            try AppDB.shared.open()
-            try AppDB.shared.createProfile(
+            try await AppDB.shared.open()
+            try await AppDB.shared.createProfile(
                 name: trimmed,
                 isKid: isKid,
                 minVideoLength: minVideoLength,
@@ -249,7 +249,7 @@ struct AddProfileLoaderView: View {
     private func loadLibrary() async {
         loadError = nil
         do {
-            await libVM.loadAll()
+            try await libVM.loadAll()
             isLoaded = true
         } catch {
             loadError = error.localizedDescription

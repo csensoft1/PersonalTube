@@ -6,18 +6,23 @@
 //
 
 import SwiftUI
+import GoogleSignIn
 
 @main
 struct Personal_TubeApp: App {
-    @StateObject private var auth = AuthManager()
+    @State private var auth = AuthManager()
 
     var body: some Scene {
         WindowGroup {
             RootGateView()
-                .onAppear {
-                    print(Bundle.main.object(forInfoDictionaryKey: "GIDClientID") ?? "missing")
+                .onOpenURL { url in
+                    if url.scheme == "personaltube", url.host == "library" {
+                        UserDefaults.standard.set(true, forKey: "libraryShortcut")
+                    } else {
+                        _ = GIDSignIn.sharedInstance.handle(url)
+                    }
                 }
-                .environmentObject(auth)
+                .environment(auth)
         }
     }
 }

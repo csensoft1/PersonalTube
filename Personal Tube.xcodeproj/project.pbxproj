@@ -9,16 +9,93 @@
 /* Begin PBXBuildFile section */
 		A66EBAF22F1A5AD2009589CA /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = A66EBAF12F1A5AD2009589CA /* GoogleSignIn */; };
 		A66EBAF42F1A5AD2009589CA /* GoogleSignInSwift in Frameworks */ = {isa = PBXBuildFile; productRef = A66EBAF32F1A5AD2009589CA /* GoogleSignInSwift */; };
+		A693AE1730E2BB2F001D3BE2 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A693AE1630E2BB2F001D3BE2 /* WidgetKit.framework */; };
+		A693AE1930E2BB2F001D3BE2 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A693AE1830E2BB2F001D3BE2 /* SwiftUI.framework */; };
+		A693AE2430E2BB31001D3BE2 /* TubeWidgetExtension.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = A693AE1430E2BB2F001D3BE2 /* TubeWidgetExtension.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A693AE2230E2BB31001D3BE2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A66EBAC82F1A5262009589CA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A693AE1330E2BB2F001D3BE2;
+			remoteInfo = TubeWidgetExtension;
+		};
+		A693AE4D30E2C645001D3BE2 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A66EBAC82F1A5262009589CA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A66EBACF2F1A5262009589CA;
+			remoteInfo = "Personal Tube";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		A693AE2930E2BB31001D3BE2 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				A693AE2430E2BB31001D3BE2 /* TubeWidgetExtension.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
 		A66EBAD02F1A5262009589CA /* Personal Tube.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Personal Tube.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		A693AE1430E2BB2F001D3BE2 /* TubeWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TubeWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		A693AE1630E2BB2F001D3BE2 /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = /System/Library/Frameworks/WidgetKit.framework; sourceTree = "<absolute>"; };
+		A693AE1830E2BB2F001D3BE2 /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = /System/Library/Frameworks/SwiftUI.framework; sourceTree = "<absolute>"; };
+		A693AE2E30E2BB3A001D3BE2 /* TubeTV.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TubeTV.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A693AE4930E2C644001D3BE2 /* PersonalTubeUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PersonalTubeUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		A693AE2530E2BB31001D3BE2 /* Exceptions for "TubeWidget" folder in "TubeWidgetExtension" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A693AE1330E2BB2F001D3BE2 /* TubeWidgetExtension */;
+		};
+		A693AE3C30E2BB82001D3BE2 /* Exceptions for "TubeTV" folder in "TubeTV" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = A693AE2D30E2BB3A001D3BE2 /* TubeTV */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		A66EBAD22F1A5262009589CA /* Personal Tube */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = "Personal Tube";
+			sourceTree = "<group>";
+		};
+		A693AE1A30E2BB2F001D3BE2 /* TubeWidget */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A693AE2530E2BB31001D3BE2 /* Exceptions for "TubeWidget" folder in "TubeWidgetExtension" target */,
+			);
+			path = TubeWidget;
+			sourceTree = "<group>";
+		};
+		A693AE2F30E2BB3A001D3BE2 /* TubeTV */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				A693AE3C30E2BB82001D3BE2 /* Exceptions for "TubeTV" folder in "TubeTV" target */,
+			);
+			path = TubeTV;
+			sourceTree = "<group>";
+		};
+		A693AE4A30E2C645001D3BE2 /* PersonalTubeUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = PersonalTubeUITests;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -33,6 +110,29 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A693AE1130E2BB2F001D3BE2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A693AE1930E2BB2F001D3BE2 /* SwiftUI.framework in Frameworks */,
+				A693AE1730E2BB2F001D3BE2 /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A693AE2B30E2BB3A001D3BE2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A693AE4630E2C644001D3BE2 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -40,6 +140,10 @@
 			isa = PBXGroup;
 			children = (
 				A66EBAD22F1A5262009589CA /* Personal Tube */,
+				A693AE1A30E2BB2F001D3BE2 /* TubeWidget */,
+				A693AE2F30E2BB3A001D3BE2 /* TubeTV */,
+				A693AE4A30E2C645001D3BE2 /* PersonalTubeUITests */,
+				A693AE1530E2BB2F001D3BE2 /* Frameworks */,
 				A66EBAD12F1A5262009589CA /* Products */,
 			);
 			sourceTree = "<group>";
@@ -48,8 +152,20 @@
 			isa = PBXGroup;
 			children = (
 				A66EBAD02F1A5262009589CA /* Personal Tube.app */,
+				A693AE1430E2BB2F001D3BE2 /* TubeWidgetExtension.appex */,
+				A693AE2E30E2BB3A001D3BE2 /* TubeTV.app */,
+				A693AE4930E2C644001D3BE2 /* PersonalTubeUITests.xctest */,
 			);
 			name = Products;
+			sourceTree = "<group>";
+		};
+		A693AE1530E2BB2F001D3BE2 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A693AE1630E2BB2F001D3BE2 /* WidgetKit.framework */,
+				A693AE1830E2BB2F001D3BE2 /* SwiftUI.framework */,
+			);
+			name = Frameworks;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -62,10 +178,12 @@
 				A66EBACC2F1A5262009589CA /* Sources */,
 				A66EBACD2F1A5262009589CA /* Frameworks */,
 				A66EBACE2F1A5262009589CA /* Resources */,
+				A693AE2930E2BB31001D3BE2 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				A693AE2330E2BB31001D3BE2 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				A66EBAD22F1A5262009589CA /* Personal Tube */,
@@ -79,6 +197,73 @@
 			productReference = A66EBAD02F1A5262009589CA /* Personal Tube.app */;
 			productType = "com.apple.product-type.application";
 		};
+		A693AE1330E2BB2F001D3BE2 /* TubeWidgetExtension */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A693AE2630E2BB31001D3BE2 /* Build configuration list for PBXNativeTarget "TubeWidgetExtension" */;
+			buildPhases = (
+				A693AE1030E2BB2F001D3BE2 /* Sources */,
+				A693AE1130E2BB2F001D3BE2 /* Frameworks */,
+				A693AE1230E2BB2F001D3BE2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A693AE1A30E2BB2F001D3BE2 /* TubeWidget */,
+			);
+			name = TubeWidgetExtension;
+			packageProductDependencies = (
+			);
+			productName = TubeWidgetExtension;
+			productReference = A693AE1430E2BB2F001D3BE2 /* TubeWidgetExtension.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		A693AE2D30E2BB3A001D3BE2 /* TubeTV */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A693AE3630E2BB3B001D3BE2 /* Build configuration list for PBXNativeTarget "TubeTV" */;
+			buildPhases = (
+				A693AE2A30E2BB3A001D3BE2 /* Sources */,
+				A693AE2B30E2BB3A001D3BE2 /* Frameworks */,
+				A693AE2C30E2BB3A001D3BE2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				A693AE2F30E2BB3A001D3BE2 /* TubeTV */,
+			);
+			name = TubeTV;
+			packageProductDependencies = (
+			);
+			productName = TubeTV;
+			productReference = A693AE2E30E2BB3A001D3BE2 /* TubeTV.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A693AE4830E2C644001D3BE2 /* PersonalTubeUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A693AE4F30E2C645001D3BE2 /* Build configuration list for PBXNativeTarget "PersonalTubeUITests" */;
+			buildPhases = (
+				A693AE4530E2C644001D3BE2 /* Sources */,
+				A693AE4630E2C644001D3BE2 /* Frameworks */,
+				A693AE4730E2C644001D3BE2 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A693AE4E30E2C645001D3BE2 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				A693AE4A30E2C645001D3BE2 /* PersonalTubeUITests */,
+			);
+			name = PersonalTubeUITests;
+			packageProductDependencies = (
+			);
+			productName = PersonalTubeUITests;
+			productReference = A693AE4930E2C644001D3BE2 /* PersonalTubeUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -86,11 +271,21 @@
 			isa = PBXProject;
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
-				LastSwiftUpdateCheck = 2620;
-				LastUpgradeCheck = 2620;
+				LastSwiftUpdateCheck = 2730;
+				LastUpgradeCheck = 2730;
 				TargetAttributes = {
 					A66EBACF2F1A5262009589CA = {
 						CreatedOnToolsVersion = 26.2;
+					};
+					A693AE1330E2BB2F001D3BE2 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					A693AE2D30E2BB3A001D3BE2 = {
+						CreatedOnToolsVersion = 27.3;
+					};
+					A693AE4830E2C644001D3BE2 = {
+						CreatedOnToolsVersion = 27.3;
+						TestTargetID = A66EBACF2F1A5262009589CA;
 					};
 				};
 			};
@@ -112,12 +307,36 @@
 			projectRoot = "";
 			targets = (
 				A66EBACF2F1A5262009589CA /* Personal Tube */,
+				A693AE1330E2BB2F001D3BE2 /* TubeWidgetExtension */,
+				A693AE2D30E2BB3A001D3BE2 /* TubeTV */,
+				A693AE4830E2C644001D3BE2 /* PersonalTubeUITests */,
 			);
 		};
 /* End PBXProject section */
 
 /* Begin PBXResourcesBuildPhase section */
 		A66EBACE2F1A5262009589CA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A693AE1230E2BB2F001D3BE2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A693AE2C30E2BB3A001D3BE2 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A693AE4730E2C644001D3BE2 /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -134,7 +353,41 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A693AE1030E2BB2F001D3BE2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A693AE2A30E2BB3A001D3BE2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A693AE4530E2C644001D3BE2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A693AE2330E2BB31001D3BE2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A693AE1330E2BB2F001D3BE2 /* TubeWidgetExtension */;
+			targetProxy = A693AE2230E2BB31001D3BE2 /* PBXContainerItemProxy */;
+		};
+		A693AE4E30E2C645001D3BE2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A66EBACF2F1A5262009589CA /* Personal Tube */;
+			targetProxy = A693AE4D30E2C645001D3BE2 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		A66EBAD92F1A5264009589CA /* Debug */ = {
@@ -196,6 +449,7 @@
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 			};
@@ -253,6 +507,7 @@
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				VALIDATE_PRODUCT = YES;
 			};
@@ -264,12 +519,15 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = VZ2KBR38DQ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Personal-Tube-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = ChannelNest;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan the one-time pairing code displayed by ChannelNest TV to encrypt your Watch Later transfer.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "We use Face ID to unlock protected sections of the app.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Send a Watch Later list to a nearby Apple TV when you choose to share it.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -298,12 +556,15 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = VZ2KBR38DQ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Personal-Tube-Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = ChannelNest;
+				INFOPLIST_KEY_NSCameraUsageDescription = "Scan the one-time pairing code displayed by ChannelNest TV to encrypt your Watch Later transfer.";
 				INFOPLIST_KEY_NSFaceIDUsageDescription = "We use Face ID to unlock protected sections of the app.";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Send a Watch Later list to a nearby Apple TV when you choose to share it.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -326,6 +587,224 @@
 			};
 			name = Release;
 		};
+		A693AE2730E2BB31001D3BE2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = VZ2KBR38DQ;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TubeWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ChannelNest;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "csensoft.Personal-Tube.TubeWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 27.3;
+			};
+			name = Debug;
+		};
+		A693AE2830E2BB31001D3BE2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME = WidgetBackground;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = VZ2KBR38DQ;
+				ENABLE_APP_SANDBOX = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TubeWidget/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = ChannelNest;
+				INFOPLIST_KEY_NSHumanReadableCopyright = "";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 26.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "csensoft.Personal-Tube.TubeWidget";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = auto;
+				SKIP_INSTALL = YES;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2,7";
+				XROS_DEPLOYMENT_TARGET = 27.3;
+			};
+			name = Release;
+		};
+		A693AE3730E2BB3B001D3BE2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = VZ2KBR38DQ;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TubeTV/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ChannelNest TV";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Send a Watch Later list to a nearby Apple TV when you choose to share it.";
+				"INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive[sdk=macosx*]" = NO;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = csensoft.TubeTV;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = appletvos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+				XROS_DEPLOYMENT_TARGET = 27.3;
+			};
+			name = Debug;
+		};
+		A693AE3830E2BB3B001D3BE2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 2;
+				DEVELOPMENT_TEAM = VZ2KBR38DQ;
+				ENABLE_APP_SANDBOX = YES;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SELECTED_FILES = readonly;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = TubeTV/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "ChannelNest TV";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Send a Watch Later list to a nearby Apple TV when you choose to share it.";
+				"INFOPLIST_KEY_NSViewGestureRecognizerIsExclusive[sdk=macosx*]" = NO;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphoneos*]" = YES;
+				"INFOPLIST_KEY_UILaunchScreen_Generation[sdk=iphonesimulator*]" = YES;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphoneos*]" = UIStatusBarStyleDefault;
+				"INFOPLIST_KEY_UIStatusBarStyle[sdk=iphonesimulator*]" = UIStatusBarStyleDefault;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 27.3;
+				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
+				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 26.7;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = csensoft.TubeTV;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				REGISTER_APP_GROUPS = YES;
+				SDKROOT = appletvos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SUPPORTED_PLATFORMS = "appletvos appletvsimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 3;
+				TVOS_DEPLOYMENT_TARGET = 26.0;
+				XROS_DEPLOYMENT_TARGET = 27.3;
+			};
+			name = Release;
+		};
+		A693AE5030E2C645001D3BE2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "csensoft.Personal-Tube.PersonalTubeUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "Personal Tube";
+			};
+			name = Debug;
+		};
+		A693AE5130E2C645001D3BE2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "csensoft.Personal-Tube.PersonalTubeUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "Personal Tube";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -343,6 +822,33 @@
 			buildConfigurations = (
 				A66EBADC2F1A5264009589CA /* Debug */,
 				A66EBADD2F1A5264009589CA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A693AE2630E2BB31001D3BE2 /* Build configuration list for PBXNativeTarget "TubeWidgetExtension" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A693AE2730E2BB31001D3BE2 /* Debug */,
+				A693AE2830E2BB31001D3BE2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A693AE3630E2BB3B001D3BE2 /* Build configuration list for PBXNativeTarget "TubeTV" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A693AE3730E2BB3B001D3BE2 /* Debug */,
+				A693AE3830E2BB3B001D3BE2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A693AE4F30E2C645001D3BE2 /* Build configuration list for PBXNativeTarget "PersonalTubeUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A693AE5030E2C645001D3BE2 /* Debug */,
+				A693AE5130E2C645001D3BE2 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

@@ -1,153 +1,114 @@
-//
-//  Untitled.swift
-//  Personal Tube
-//
-//  Created by Senthil Kumar Chandrasekaran on 1/16/26.
-//
 import Foundation
-import Combine
 import GoogleSignIn
+import Observation
+import CryptoKit
+import WebKit
+import UserNotifications
 
-@MainActor
-final class AuthManager: ObservableObject {
-    enum State: Equatable { case checking, signedOut, signedIn, error(String) }
-    @Published private(set) var state: State = .checking
+@MainActor @Observable
+final class AuthManager {
+    private(set) var state: AuthState = .checking
+    private(set) var signingIn = false
 
-    // Keep it minimal
-    let youtubeReadOnlyScope = "https://www.googleapis.com/auth/youtube.readonly"
+    private(set) var account = ""
+    private(set) var email = ""
+
+    private func activate(_ user: GIDGoogleUser) async throws {
+        guard let id = user.userID, !id.isEmpty else { throw YTAPIError.noAccessToken }
+        let key = SHA256.hash(data: Data(id.utf8)).map { String(format: "%02x", $0) }.joined()
+        await AppDB.selectAccount(key)
+        account = key
+        email = user.profile?.email ?? ""
+        state = .signedIn
+    }
 
     func bootstrap() async {
-        // Try restore silently
-        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
-            GIDSignIn.sharedInstance.restorePreviousSignIn { [weak self] user, error in
-                guard let self else { continuation.resume(); return }
-                if let _ = error {
-                    self.state = .signedOut
-                    YouTubeAPI.shared.accessTokenProvider = { nil }
-                    continuation.resume()
-                    return
-                }
-                if let _ = user {
-                    self.state = .signedIn
-                    YouTubeAPI.shared.accessTokenProvider = { [weak self] in
-                        self?.accessToken()
-                    }
-                } else {
-                    self.state = .signedOut
-                    YouTubeAPI.shared.accessTokenProvider = { nil }
-                }
-                continuation.resume()
-            }
+        do {
+            let user = try await GIDSignIn.sharedInstance.restorePreviousSignIn()
+            guard AuthState.authorized(scopes: user.grantedScopes) else { signOut(); return }
+            try await activate(user)
+        } catch {
+            state = .signedOut
         }
     }
 
     func signIn(presentingVC: UIViewController) {
+        guard !signingIn else { return }
         guard let clientID = Bundle.main.object(forInfoDictionaryKey: "GIDClientID") as? String else {
-            state = .error("Missing GIDClientID in Info.plist")
+            state = .error(String(localized: "Missing Google client configuration."))
             return
         }
-
-        // Configure the client ID for the shared instance
-        GIDSignIn.sharedInstance.configuration = GIDConfiguration(clientID: clientID)
-
-        // New API: signIn(withPresenting:hint:additionalScopes:)
-        GIDSignIn.sharedInstance.signIn(withPresenting: presentingVC, hint: nil, additionalScopes: [youtubeReadOnlyScope]) { [weak self] result, error in
-            guard let self else { return }
-            if let error = error {
-                self.state = .error(error.localizedDescription)
-                YouTubeAPI.shared.accessTokenProvider = { nil }
-                return
-            }
-            if result?.user != nil {
-                self.state = .signedIn
-                YouTubeAPI.shared.accessTokenProvider = { [weak self] in
-                    self?.accessToken()
+        signingIn = true
+        Task {
+            defer { signingIn = false }
+            let service = GIDSignIn.sharedInstance
+            service.configuration = GIDConfiguration(clientID: clientID)
+            do {
+                let scope = AuthState.youtubeScope
+                let result = try await service.signIn(withPresenting: presentingVC, hint: nil, additionalScopes: [scope])
+                guard AuthState.authorized(scopes: result.user.grantedScopes) else {
+                    signOut()
+                    state = .error(String(localized: "Allow read access to YouTube to load your library."))
+                    return
                 }
-            } else {
-                self.state = .signedOut
-                YouTubeAPI.shared.accessTokenProvider = { nil }
+                try await activate(result.user)
+            } catch {
+                state = .error(error.localizedDescription)
             }
+        }
+    }
+
+    private(set) var erasing = false
+
+    func erase(allAccounts: Bool, revoke: Bool) async throws {
+        guard !erasing, !account.isEmpty, !UserDefaults.standard.bool(forKey: "profileLocked") else { return }
+        erasing = true
+        defer { erasing = false }
+        let db = AppDB.shared
+        let defaults = UserDefaults.standard
+        let center = UNUserNotificationCenter.current()
+        do {
+            let ids = try await db.eraseAccount()
+            center.removeDeliveredNotifications(withIdentifiers: ids)
+            center.removePendingNotificationRequests(withIdentifiers: ids)
+            defaults.removeObject(forKey: "selectedProfileId." + account)
+            if allAccounts {
+                try await db.eraseOtherAccounts()
+                try KeychainStore().removePIN()
+                let prefixes = ["viewing.", "lastFeed.", "syncFolder.", "syncBase.", "selectedProfileId."]
+                let keys = ["legacyOwner", "selectedProfileId", "profileLocked", "parentPINEnabled", "pinAttempts", "pinDelay", "libraryShortcut"]
+                for key in defaults.dictionaryRepresentation().keys where keys.contains(key) || prefixes.contains(where: key.hasPrefix) {
+                    defaults.removeObject(forKey: key)
+                }
+                center.removeAllDeliveredNotifications()
+                center.removeAllPendingNotificationRequests()
+            }
+            VideoThumbnail.clearCache()
+            URLCache.shared.removeAllCachedResponses()
+            await WKWebsiteDataStore.default().removeData(ofTypes: WKWebsiteDataStore.allWebsiteDataTypes(), modifiedSince: .distantPast)
+            if revoke { try await GIDSignIn.sharedInstance.disconnect() }
+            signOut()
+        } catch {
+            await AppDB.selectAccount(account)
+            throw error
         }
     }
 
     func signOut() {
+        YouTubeAPI.shared.resetSession()
+        VideoThumbnail.clearCache()
         GIDSignIn.sharedInstance.signOut()
+        account = ""
+        email = ""
         state = .signedOut
-        YouTubeAPI.shared.accessTokenProvider = { nil }
     }
 
-    func disconnect() {
-        // Revokes the granted scopes on Google side
-        GIDSignIn.sharedInstance.disconnect { [weak self] _ in
-            self?.state = .signedOut
-            YouTubeAPI.shared.accessTokenProvider = { nil }
+    static func freshToken() async throws -> String {
+        guard let user = GIDSignIn.sharedInstance.currentUser else { throw YTAPIError.noAccessToken }
+        let refreshed = try await user.refreshTokensIfNeeded()
+        guard refreshed.userID == GIDSignIn.sharedInstance.currentUser?.userID else {
+            throw YTAPIError.noAccessToken
         }
-    }
-
-    func accessToken() -> String? {
-        GIDSignIn.sharedInstance.currentUser?.accessToken.tokenString
+        return refreshed.accessToken.tokenString
     }
 }
-
-extension AuthManager {
-    /// Ensures a valid access token exists before running an async operation.
-    /// If no token is available, attempts Google Sign-In using the provided presentingVC.
-    /// - Parameters:
-    ///   - presentingVC: A UIViewController to present Google Sign-In if needed.
-    ///   - operation: The async operation to run once signed in (or already signed in).
-    @MainActor
-    func runRequiringSignIn<T>(
-        presentingVC: UIViewController?,
-        operation: @escaping () async throws -> T
-    ) async throws -> T {
-        // If we already have a token, run immediately.
-        if let token = YouTubeAPI.shared.accessTokenProvider?(), !token.isEmpty {
-            return try await operation()
-        }
-
-        // Otherwise, try to sign in if we can present.
-        guard let presentingVC else {
-            throw NSError(domain: "Auth", code: 1, userInfo: [NSLocalizedDescriptionKey: "Sign-in required"])
-        }
-        // Bridge the callback-based sign-in to async.
-        try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
-            guard let clientID = Bundle.main.object(forInfoDictionaryKey: "GIDClientID") as? String else {
-                continuation.resume(throwing: NSError(domain: "Auth", code: 0, userInfo: [NSLocalizedDescriptionKey: "Missing GIDClientID in Info.plist"]))
-                return
-            }
-            GIDSignIn.sharedInstance.configuration = GIDConfiguration(clientID: clientID)
-
-            GIDSignIn.sharedInstance.signIn(
-                withPresenting: presentingVC,
-                hint: nil,
-                additionalScopes: [youtubeReadOnlyScope]
-            ) { [weak self] result, error in
-                guard let self else {
-                    continuation.resume(throwing: NSError(domain: "Auth", code: 2, userInfo: [NSLocalizedDescriptionKey: "Auth manager deallocated"]))
-                    return
-                }
-                if let error = error {
-                    self.state = .error(error.localizedDescription)
-                    YouTubeAPI.shared.accessTokenProvider = { nil }
-                    continuation.resume(throwing: error)
-                    return
-                }
-                if result?.user != nil {
-                    self.state = .signedIn
-                    YouTubeAPI.shared.accessTokenProvider = { [weak self] in
-                        self?.accessToken()
-                    }
-                    continuation.resume()
-                } else {
-                    self.state = .signedOut
-                    YouTubeAPI.shared.accessTokenProvider = { nil }
-                    continuation.resume(throwing: NSError(domain: "Auth", code: 3, userInfo: [NSLocalizedDescriptionKey: "User cancelled sign-in"]))
-                }
-            }
-        }
-
-        // After successful sign-in, run the operation.
-        return try await operation()
-    }
-}
-
